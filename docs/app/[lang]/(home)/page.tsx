@@ -9,13 +9,13 @@ import { getGitHubStats } from '@/lib/github-stats';
 import { i18n } from '@/lib/i18n';
 import { appName, productRepoUrl, deepWikiUrl, telegramChannelUrl, donateUrl } from '@/lib/shared';
 import { getSiteMessages, type SiteMessages } from '@/lib/site-i18n';
+import { buildScriptCommand } from '@/lib/xray/install';
 
 export function generateStaticParams() {
   return i18n.languages.map((lang) => ({ lang }));
 }
 
-const INSTALL_COMMAND =
-  'bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)';
+const INSTALL_COMMAND = buildScriptCommand('');
 
 export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params;
