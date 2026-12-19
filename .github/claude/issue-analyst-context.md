@@ -20,7 +20,7 @@ question it already answers.
 - It runs Xray-core as a managed child process (`internal/xray/process.go`) and
   imports `github.com/xtls/xray-core` for config types and the gRPC
   stats/handler/router API. The release the panel BUNDLES is pinned in
-  `DockerInit.sh`; the version it COMPILES against is pinned in `go.mod`, and
+  `release.yml`; the version it COMPILES against is pinned in `go.mod`, and
   the two are not always the same.
 - MTProto inbounds run a SECOND managed child, the `mtg-multi` binary (a
   multi-secret mtg fork, panel-side code in `internal/mtproto/`), one process
@@ -55,7 +55,7 @@ question it already answers.
 | master/sub-node over mTLS | `internal/web/runtime/` |
 | i18n | `internal/web/locale/`, `internal/web/translation/` |
 | UI source | `frontend/src/` |
-| install / upgrade | `install.sh`, `x-ui.sh`, `DockerInit.sh` |
+| install / upgrade | `install.sh`, `x-ui.sh` |
 
 ## Hard rules a change must respect
 
@@ -189,10 +189,6 @@ test that cannot fail is invisible to CI. `make verify` is the local gate.
 - SQLite to PostgreSQL: `x-ui migrate-db --dsn "postgres://..."`, then set
   `XUI_DB_TYPE`/`XUI_DB_DSN` in that file and `systemctl restart x-ui`. The
   source SQLite file is left in place.
-- Docker image `ghcr.io/mhsanaei/3x-ui`; PostgreSQL profile
-  `docker compose --profile postgres up -d`. Fail2ban IP-limit enforcement needs
-  `NET_ADMIN` + `NET_RAW` (compose grants them; a bare `docker run` must add
-  `--cap-add=NET_ADMIN --cap-add=NET_RAW`).
 - Never state that a `XUI_*` variable does not exist without grepping
   `internal/config/` and `internal/tunnelmonitor/` first. The
   `XUI_TUNNEL_HEALTH_*` family is the usual answer to "the panel restarts Xray

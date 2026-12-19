@@ -175,8 +175,7 @@ preset or a rule with `ext:geoip_IR.dat:ir`, and checks it against the checksum 
 source publishes. Until the file is on disk Xray keeps running its previous config and
 the status page says that the download is in progress; a failed download is retried.
 
-The server has to reach GitHub at that moment. In Docker these files are not part of the
-image, so they are downloaded again after the container is recreated.
+The server has to reach GitHub at that moment.
 
 ### Lua scripts
 

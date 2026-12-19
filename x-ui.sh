@@ -1413,7 +1413,7 @@ status() {
 
 enable() {
     if [[ "${running_in_docker}" == "true" ]]; then
-        LOGI "Autostart is controlled by the Docker restart policy (e.g. 'restart: unless-stopped' in docker-compose.yml)."
+        LOGI "Autostart is controlled by the container's restart policy."
         LOGI "There is no service to enable inside the container."
         if [[ $# == 0 ]]; then
             before_show_menu
@@ -1438,7 +1438,7 @@ enable() {
 
 disable() {
     if [[ "${running_in_docker}" == "true" ]]; then
-        LOGI "Autostart is controlled by the Docker restart policy (e.g. 'restart: unless-stopped' in docker-compose.yml)."
+        LOGI "Autostart is controlled by the container's restart policy."
         LOGI "Set 'restart: no' for the container on the host to disable autostart."
         if [[ $# == 0 ]]; then
             before_show_menu

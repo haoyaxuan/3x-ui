@@ -23,7 +23,7 @@ Set an **IP limit** per client (see [Clients](/docs/config/clients)) to cap the
 number of simultaneous source IPs. Enforcement is handled by **Fail2ban**, which
 3x-ui installs and configures when you opt in. On a fresh native install,
 answer **Yes** to enable enforcement, or set `XUI_ENABLE_FAIL2BAN=true` for
-unattended and Docker installs. The native installer remembers your choice across
+unattended installs. The installer remembers your choice across
 updates and reinstalls. Source IP tracking continues independently of enforcement.
 
 Manage it from the `x-ui` menu (**22 — IP Limit Management**): install/configure,
@@ -34,13 +34,6 @@ and check status. Under the hood:
   `/var/log/x-ui/3xipl-banned.log` (also via `x-ui banlog`).
 - Bans cover all TCP/UDP **except** your SSH and panel ports, so a ban can't lock
   you out of the server or panel.
-
-<Callout type="warn">
-  On Docker, Fail2ban bans with `iptables`, which needs the `NET_ADMIN` (and
-  `NET_RAW`) capability — `docker-compose.yml` grants them. With a bare
-  `docker run`, add `--cap-add=NET_ADMIN --cap-add=NET_RAW` or bans are logged
-  but never applied.
-</Callout>
 
 ## Firewall
 

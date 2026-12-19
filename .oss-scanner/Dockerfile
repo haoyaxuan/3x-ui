@@ -36,8 +36,8 @@ RUN cd frontend && HUSKY=0 npm ci && npm run build
 RUN go build -gcflags=all="-N -l" -o /usr/local/bin/x-ui . \
     && ln -s /usr/local/bin/x-ui /src/x-ui
 
-# Xray-core, the mtg-multi MTProto sidecar and the geo databases, exactly as the release image ships them.
-RUN ./DockerInit.sh "$(dpkg --print-architecture)" \
+# Released Xray-core and mtg-multi binaries, plus the geo databases.
+RUN sh .oss-scanner/fetch-binaries.sh "$(dpkg --print-architecture)" \
     && ln -s "/src/build/bin/xray-linux-$(dpkg --print-architecture)" /usr/local/bin/xray \
     && xray version
 
